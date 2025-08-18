@@ -57,8 +57,7 @@
     justify-content: center;
     gap: 2.5rem;
   }
-
-  /* Bigger flip cards */
+  
   .flip-card {
     perspective: 800px;
     width: 200px;
@@ -171,7 +170,6 @@
     background: #0b0;
   }
 
-  /* Bottom buttons */
   .bottom-section {
     text-align: center;
     margin: 1rem 0;
@@ -333,15 +331,15 @@
     "2E": { text: "Ciphertext: ..-. .. .-. ... - / - .-. .- .--.", clue: "Static writes down a signal.", answer: "FIRST TRAP", nextCorrect: "3E", nextIncorrect: "2E" },
     "2M": { text: "Ciphertext: 01000111 01000001 01010100 01000101", clue: "Raw binary stops you from escaping.", answer: "GATE", nextCorrect: "3M", nextIncorrect: "2M" },
     "2H": { text: "Ciphertext: PBZZNAQ", clue: "AI shifted far—undo its rotation (Caesar +13).", answer: "COMMAND", nextCorrect: "3H", nextIncorrect: "2H" },
-    "3E": { text: "Ciphertext: UXGTLPAA", clue: "A deep rotation of 11 protects this gate. You only get one chance.", answer: "FIREWALL", nextCorrect: "4E", nextIncorrect: "FALL_E_TO_M" },
-    "3M": { text: "Ciphertext: LECFTB", clue: "AI spins by 17 again. You only get one chance.", answer: "UNLOCK", nextCorrect: "4M", nextIncorrect: "FALL_M_TO_H" },
+    "3E": { text: "Ciphertext: UXGTLPAA", clue: "A deep rotation of 11 protects this gate. You only get 3 attempts.", answer: "FIREWALL", nextCorrect: "4E", nextIncorrect: "FALL_E_TO_M" },
+    "3M": { text: "Ciphertext: LECFTB", clue: "AI spins by 17 again. You only get 3 attempts.", answer: "UNLOCK", nextCorrect: "4M", nextIncorrect: "FALL_M_TO_H" },
     "3H": { text: "Ciphertext: WUJ YDJE JXU SEHU", clue: "AI scrambled this with Caesar -10. ", answer: "GET INTO THE CORE", nextCorrect: "4H", nextIncorrect: "3H" },
     "4E": { text: "Ciphertext: WEKNEEERLCEISDFRVRAODIOE", clue: "Zig-zag across the rails: 3 tracks.", answer: "WEARELOCKEDINSIDEFOREVER", nextCorrect: "5E", nextIncorrect: "4E" },
     "4M": { text: "Ciphertext: BRQC IZC Z BDZF DAH", clue: "The reversed memory of OMNIS forms the key (Keyword → Atbash).", answer: "THIS WAS A TRAP RUN", nextCorrect: "5M", nextIncorrect: "4M" },
     "4H": { text: "Ciphertext: TIOOUYLEHQ", clue: "Caesar +12, then Vigenère decrypt (key: escape).", answer: "DEACTIVATE", nextCorrect: "5H", nextIncorrect: "4H" },
     "5E": { text: "Ciphertext: 01000100 01001111 01001110 01000101", clue: "Raw binary closes the loop.", answer: "DONE", nextCorrect: "ESCAPE", nextIncorrect: "5E" },
     "5M": { text: "The shutdown key is locked inside the RSA cipher:\nCiphertext: FINAL EXIT 30 (e=7, n=143)", clue: "Break modular encryption (p=11, q=13).", answer: "10", nextCorrect: "ESCAPE", nextIncorrect: "5M" },
-    "5H": { text: "Nested Cipher (Rail Fence 3 → Matrix 2x2)\nCiphertext: OXYGNC", clue: "Two locks. One shutdown. You only get one chance. Use matrix [[1,2],[3,5]] to unlock.", answer: "ESCAPE", nextCorrect: "ESCAPE", nextIncorrect: "GAMEOVER" }
+    "5H": { text: "Nested Cipher (Rail Fence 3 → Matrix 2x2)\nCiphertext: OXYGNC", clue: "Two locks. One shutdown. You only get 3 attempts. Use matrix [[1,2],[3,5]] to unlock.", answer: "ESCAPE", nextCorrect: "ESCAPE", nextIncorrect: "GAMEOVER" }
   };
 
   let currentRoom = null;
@@ -377,12 +375,10 @@ function showPuzzle(room) {
       room === "GAMEOVER" ? "💀 Game Over. OMNIS mocks your failure." :
       "😵 You are stuck. Try restarting.";
     
-    // Hide reference image if no puzzle
     referenceImage.style.display = "none";
     return;
   }
   
-  // Show or hide reference image
   if (room === "2M" || room === "5E") {
     referenceImage.src = "assets/binary-cipher-reference.png";
     referenceImage.style.display = "block";
@@ -428,12 +424,11 @@ submitBtn.onclick = () => {
         resultDiv.textContent = currentRoom === "GAMEOVER"
           ? "\n"
           : `⚠️ 3 wrong attempts! OMNIS drags you down!`;
-        wrongAttempts = 0; // reset after moving on or game over
+        wrongAttempts = 0;
       } else {
         resultDiv.textContent = `❌ Incorrect! Attempt ${wrongAttempts}/3`;
       }
     } else {
-      // unlimited tries puzzles: just show generic incorrect, no count
       currentRoom = p.nextIncorrect;
       resultDiv.textContent = "❌ Incorrect! Try again.";
     }
@@ -445,7 +440,6 @@ submitBtn.onclick = () => {
 
 
 function playFallingAnimation(nextRoom) {
-  // Hide all UI elements including logo & title
   puzzleDiv.style.display = "none";
   clueDiv.style.display = "none";
   answerInput.style.display = "none";
@@ -458,7 +452,6 @@ function playFallingAnimation(nextRoom) {
   document.querySelector(".game-logo").style.display = "none";
   document.querySelector("h1").style.display = "none";
 
-  // Keep the "3 wrong attempts" warning and add falling animation
   messageDiv.innerHTML = `
     <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;">
       <div style="color:#f00; font-size:1.5rem; margin-bottom: 1rem; text-align:center;">
@@ -469,7 +462,6 @@ function playFallingAnimation(nextRoom) {
     </div>
   `;
 
-  // After 2.5s, go to next room
   setTimeout(() => {
     messageDiv.innerHTML = "";
     document.querySelector(".game-logo").style.display = "block";
